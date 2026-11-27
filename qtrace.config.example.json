@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://collector.example.invalid/qtrace-collector",
+  "research_endpoint": "https://research.example.invalid/qtrace-research",
+  "portal_url": "https://portal.example.invalid",
+  "source": "my-service",
+  "collector_token": ""
+}

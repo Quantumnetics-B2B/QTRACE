@@ -1,0 +1,33 @@
+name: QTRACE SDK checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python: "3.9"
+            node: "18"
+          - python: "3.12"
+            node: "22"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: python tests/test_logger.py
+      - run: python -m unittest discover -s tests -p "test_scanner.py" -v
+      - run: node tests/test_logger.mjs
+      - run: node --test tests/test_scanner.mjs
+      - run: python examples/log-local.py && python examples/findings-local.py
+      - run: node examples/log-local.mjs && node examples/findings-local.mjs
